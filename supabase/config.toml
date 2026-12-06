@@ -1,1 +1,2 @@
-project_id = "gfkesgklybfvatcgyxzq"
+# Local Supabase CLI project identifier (replace with your project ref when linking)
+project_id = "skillsprint-quest"

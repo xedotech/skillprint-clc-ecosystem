@@ -12,6 +12,7 @@ import { LeaderboardCard, mockLeaderboardData } from "@/components/game/Leaderbo
 import { courses } from "@/data/courses";
 import { mockUser } from "@/data/user";
 import { useToast } from "@/hooks/use-toast";
+import { filterCourses } from "@/lib/courseFilters";
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState("home");
@@ -52,17 +53,11 @@ const Index = () => {
     setActiveTab("explore");
   };
 
-  // Filter courses based on search and filters
-  const filteredCourses = courses.filter(course => {
-    const matchesSearch = course.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         course.description.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCategory = selectedCategory === "All" || course.category === selectedCategory;
-    const matchesLevel = selectedLevel === "All" || course.level === selectedLevel;
-    const matchesPrice = selectedPrice === "All" || 
-                        (selectedPrice === "Free" && course.price === 0) ||
-                        (selectedPrice === "Paid" && course.price > 0);
-    
-    return matchesSearch && matchesCategory && matchesLevel && matchesPrice;
+  const filteredCourses = filterCourses(courses, {
+    searchQuery,
+    selectedCategory,
+    selectedLevel,
+    selectedPrice,
   });
 
   const renderContent = () => {

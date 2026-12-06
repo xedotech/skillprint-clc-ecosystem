@@ -7,7 +7,7 @@ const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?
 export const isSupabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY);
 
 // Import the supabase client like this:
-// import { supabase } from "@/integrations/supabase/client";
+// import { supabase, isSupabaseConfigured, getSupabaseClient } from "@/integrations/supabase/client";
 
 export const supabase = createClient<Database>(
   SUPABASE_URL || 'https://example.supabase.co',
@@ -20,3 +20,8 @@ export const supabase = createClient<Database>(
     },
   }
 );
+
+/** Returns the Supabase client only when valid env credentials are configured. */
+export function getSupabaseClient() {
+  return isSupabaseConfigured ? supabase : null;
+}
